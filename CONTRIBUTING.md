@@ -35,9 +35,9 @@ weekly.
 Run `python tools/update-dependencies.py` to update exact-pinned Python dependencies in
 the project and dependency groups. The script updates `pyproject.toml` and `uv.lock`
 through `uv`, resolving all exact pins together, formats the manifest, and runs the
-`sync-with-uv` hook. The hook returns a nonzero status if it updates a hook revision;
-run `uv run --no-sync prek run --all-files sync-with-uv` again to verify the result.
-Review the changes. This script doesn't update npm packages or GitHub Actions.
+`sync-with-uv` hook. If the hook reports a failure, the script runs it again to verify
+any updates and reports an error if it still fails. Review the changes. This script
+doesn't update npm packages or GitHub Actions.
 
 ## Tests and checks
 

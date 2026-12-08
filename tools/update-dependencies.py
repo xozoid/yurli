@@ -127,6 +127,15 @@ def resolved_pins(
     return exact
 
 
+def run_sync_hook(uv: str, root: Path) -> None:
+    """Run the sync hook again if its first run reports a failure."""
+    command = [uv, "run", "--no-sync", "prek", "run", "--all-files", "sync-with-uv"]
+    result = subprocess.run(command, cwd=root, check=False)  # ruff: ignore[subprocess-without-shell-equals-true]
+    if result.returncode:
+        # NOTE: A hook that modifies files reports failure until it is run again.
+        subprocess.run(command, cwd=root, check=True)  # ruff: ignore[subprocess-without-shell-equals-true]
+
+
 def main() -> None:
     """Resolve all exact pins together, then synchronize formatting and hooks.
 
@@ -172,11 +181,7 @@ def main() -> None:
         cwd=root,
         check=True,
     )
-    subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true]
-        [uv, "run", "--no-sync", "prek", "run", "--all-files", "sync-with-uv"],
-        cwd=root,
-        check=True,
-    )
+    run_sync_hook(uv, root)
 
 
 if __name__ == "__main__":
