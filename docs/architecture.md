@@ -61,9 +61,9 @@ magnitude through identifier length, but doesn't provide security.
 
 ## Blocklist alphabet pruning
 
-Blocklist behavior is implemented by `AlphabetEncoder`; there is no `BlocklistEncoder`
-subclass. Its `blocklist` argument defaults to an empty iterable, so no filtering occurs
-unless the caller supplies entries. The optional example list is stored in
+Blocklist behavior is implemented by `AlphabetEncoder`; no `BlocklistEncoder` subclass.
+Its `blocklist` argument defaults to an empty iterable, so no filtering occurs unless
+the caller supplies entries. The optional example list is stored in
 [`yurli/blocklist.txt`](../yurli/blocklist.txt), exported as `yurli.EXAMPLE_BLOCKLIST`,
 and based on
 [Sqids Python's `constants.py`](https://github.com/sqids/sqids-python/blob/main/sqids/constants.py).

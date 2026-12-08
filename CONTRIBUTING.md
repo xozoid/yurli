@@ -29,8 +29,15 @@ unpinned. The `dev` group includes all groups for the complete local environment
 `format` group includes `prek` for its configured hooks; CI selects only the groups each
 independent job needs. Update npm development dependencies with
 `npm install --save-dev package-name` and commit both `package.json` and
-`package-lock.json`. Dependabot also checks uv, npm, and GitHub Actions dependencies
-weekly.
+`package-lock.json`. Dependabot checks npm and GitHub Actions dependencies weekly.
+Dependabot security updates run independently when enabled in repository settings.
+
+Run `python tools/update-dependencies.py` to update exact-pinned Python dependencies in
+the project and dependency groups. The script updates `pyproject.toml` and `uv.lock`
+through `uv`, resolving all exact pins together, formats the manifest, and runs the
+`sync-with-uv` hook. If the hook reports a failure, the script runs it again to verify
+any updates and reports an error if it still fails. Review the changes. This script
+doesn't update npm packages or GitHub Actions.
 
 ## Tests and checks
 
@@ -42,9 +49,10 @@ uv run pytest --cov
 ```
 
 The coverage report enforces the configured 100% minimum. `tools/linters.sh` runs Ruff,
-`basedpyright`, `codespell`, and Vale (errors only). `tools/formatters.sh` runs Ruff
-format, Prettier, and `Taplo`. These scripts apply formatting changes; review the
-resulting diff.
+`basedpyright`, `codespell`, and Vale (errors only). The spelling and prose checks
+respect Git's ignore rules. The lint script syncs Vale styles before checking, so it
+needs network access. `tools/formatters.sh` runs Ruff format, Prettier, and `Taplo`.
+These scripts apply formatting changes; review the resulting diff.
 
 `uv run prek run --all-files` runs the configured hooks against all files. The hooks
 include Ruff lint and format, `codespell`, `Taplo`, `basedpyright`, standard file
@@ -53,17 +61,12 @@ commits. The `sync-with-uv` hook keeps hook revisions aligned with Python packag
 `uv.lock`; run it after changing hook revisions or relevant dependencies, then review
 and commit the lockfile changes.
 
-Dependabot's weekly uv updates cover exact-pinned development dependencies. Its
-`increase` versioning strategy advances the manifest constraint, while the uv updater
-resolves and records the update in `uv.lock`. CI runs `sync-with-uv` on every pull
-request, including Dependabot pull requests. It installs the `prek` group, runs the
-hook, and fails if the hook would modify tracked files. If an update changes a tool
-revision represented in `.pre-commit-config.yaml`, run
-`uv run prek run --all-files sync-with-uv` and commit the generated change with the
-lockfile update. Dependabot doesn't provide an arbitrary post-update script in
-`dependabot.yml`; its
-[options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
-documents the supported update behavior.
+The weekly **Update Python dependencies** workflow runs the dependency update script and
+opens or updates a pull request when it finds changes. It can also be started manually
+from the Actions tab. Enable **Allow GitHub Actions to create and approve pull
+requests** under repository settings, Actions, General, Workflow permissions. The
+workflow uses `GITHUB_TOKEN`, so approve the pull request's workflow runs to start CI.
+CI checks that `sync-with-uv` leaves tracked files unchanged on every pull request.
 
 ## Agent instructions and skills
 
