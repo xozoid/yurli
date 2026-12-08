@@ -32,6 +32,13 @@ independent job needs. Update npm development dependencies with
 `package-lock.json`. Dependabot also checks uv, npm, and GitHub Actions dependencies
 weekly.
 
+Run `python tools/update-dependencies.py` to update exact-pinned Python dependencies in
+the project and dependency groups. The script updates `pyproject.toml` and `uv.lock`
+through `uv`, resolving all exact pins together, formats the manifest, and runs the
+`sync-with-uv` hook. The hook returns a nonzero status if it updates a hook revision;
+run `uv run --no-sync prek run --all-files sync-with-uv` again to verify the result.
+Review the changes. This script doesn't update npm packages or GitHub Actions.
+
 ## Tests and checks
 
 Run tests and coverage from the repository root:
