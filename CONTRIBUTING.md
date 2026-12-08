@@ -49,9 +49,10 @@ uv run pytest --cov
 ```
 
 The coverage report enforces the configured 100% minimum. `tools/linters.sh` runs Ruff,
-`basedpyright`, `codespell`, and Vale (errors only). `tools/formatters.sh` runs Ruff
-format, Prettier, and `Taplo`. These scripts apply formatting changes; review the
-resulting diff.
+`basedpyright`, `codespell`, and Vale (errors only). The spelling and prose checks
+respect Git's ignore rules. The lint script syncs Vale styles before checking, so it
+needs network access. `tools/formatters.sh` runs Ruff format, Prettier, and `Taplo`.
+These scripts apply formatting changes; review the resulting diff.
 
 `uv run prek run --all-files` runs the configured hooks against all files. The hooks
 include Ruff lint and format, `codespell`, `Taplo`, `basedpyright`, standard file
