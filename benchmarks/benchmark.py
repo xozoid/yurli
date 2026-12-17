@@ -384,16 +384,16 @@ def render_results(results: Sequence[BenchmarkResult]) -> str:  # ruff: ignore[t
         sqids = Sqids(alphabet=alphabet[: base + 1], blocklist=[])
         sqids_to_id = cast(
             "Callable[[int, str], str]",
-            getattr(sqids, "_Sqids__to_id"),  # ruff: ignore[get-attr-with-constant]
+            getattr(sqids, "_Sqids__to_id"),  # ruff: ignore[getattr-with-constant]
         )
         sqids_to_number = cast(
             "Callable[[str, str], int]",
-            getattr(sqids, "_Sqids__to_number"),  # ruff: ignore[get-attr-with-constant]
+            getattr(sqids, "_Sqids__to_number"),  # ruff: ignore[getattr-with-constant]
         )
         # Helpers take the shuffled digit alphabet without its prefix character.
         sqids_alphabet = cast(
             "str",
-            getattr(sqids, "_Sqids__alphabet"),  # ruff: ignore[get-attr-with-constant]
+            getattr(sqids, "_Sqids__alphabet"),  # ruff: ignore[getattr-with-constant]
         )
         sqids_digits = sqids_alphabet[1:]
         stdlib_adapter = StdlibBaseAdapter(64, stdlib_name)

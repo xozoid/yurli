@@ -84,7 +84,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 ignore = [
-  "incorrect-blank-line-before-class",
+  "incorrect-blank-line-before-class-docstring",
   "missing-copyright-notice",
   "undocumented-public-package",
 ]
@@ -102,14 +102,14 @@ required-imports = ["from __future__ import annotations"]
 "examples/**/*.py" = ["print"]
 "tests/**/*.py" = [
   "assert",
-  "boolean-type-hint-positional-argument",
+  "boolean-annotated-positional-parameter",
   "import-private-name",
   "magic-value-comparison",
   "private-member-access",
   "suspicious-non-cryptographic-random-usage",
   "suspicious-subprocess-import",
-  "too-many-arguments",
-  "too-many-positional-arguments",
+  "too-many-parameters",
+  "too-many-positional-parameters",
   "undocumented-magic-method",
   "undocumented-public-class",
   "undocumented-public-function",
@@ -117,7 +117,7 @@ required-imports = ["from __future__ import annotations"]
   "undocumented-public-method",
   "undocumented-public-module",
   "undocumented-public-nested-class",
-  "unused-function-argument",
+  "unused-function-parameter",
 ]
 
 [tool.hatch.version]
