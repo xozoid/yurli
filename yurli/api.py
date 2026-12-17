@@ -47,7 +47,7 @@ class Yurli:
     :meth:`from_bytes` to decode identifiers after a process restart.
     """
 
-    def __init__(  # ruff: ignore[too-many-arguments]
+    def __init__(  # ruff: ignore[too-many-parameters]
         self,
         *,
         bits: IntegerWidth = 64,
