@@ -69,6 +69,7 @@ show_missing = true
 
 [tool.coverage.run]
 branch = true
+omit = ["_version.py"]
 source = ["yurli"]
 
 [tool.sync-with-uv.repo-to-package]
