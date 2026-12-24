@@ -119,12 +119,13 @@ jobs:
           python-version: "3.15"
           enable-cache: true
       - run: uv sync --locked --no-default-groups --group coverage
-      - run: uv run --no-sync pytest --cov
+      - run: uv run --no-sync pytest --iso
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage-data
-          path: .coverage
+          path: .coverage-isolate
+          include-hidden-files: true
   build:
     runs-on: ubuntu-latest
     strategy:

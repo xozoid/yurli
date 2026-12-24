@@ -17,6 +17,8 @@ def pytest_make_parametrize_id(
 ) -> str | None:
     if isinstance(val, dt.date):
         return val.isoformat()
+    if isinstance(val, set | frozenset):
+        return f"{type(val).__name__}({{{', '.join(sorted(map(repr, val)))}}})"
     if isinstance(val, Iterable | Decimal | Path):
         return str(val)
     if callable(val):
