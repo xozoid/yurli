@@ -45,14 +45,17 @@ Run tests and coverage from the repository root:
 
 ```sh
 uv run pytest
-uv run pytest --cov
+uv run pytest --iso
 ```
 
-The coverage report enforces the configured 100% minimum. `tools/linters.sh` runs Ruff,
-`basedpyright`, `codespell`, and Vale (errors only). The spelling and prose checks
-respect Git's ignore rules. The lint script syncs Vale styles before checking, so it
-needs network access. `tools/formatters.sh` runs Ruff format, Prettier, and `Taplo`.
-These scripts apply formatting changes; review the resulting diff.
+The isolated coverage report enforces the configured 100% minimum for each source file
+using its mapped tests. Run `uv run pytest --iso yurli/path.py` to check a source file
+and its mapped tests. Coverage data is written to `.coverage-isolate`.
+`tools/linters.sh` runs Ruff, `basedpyright`, `codespell`, and Vale (errors only). The
+spelling and prose checks respect Git's ignore rules. The lint script syncs Vale styles
+before checking, so it needs network access. `tools/formatters.sh` runs Ruff format,
+Prettier, and `Taplo`. These scripts apply formatting changes; review the resulting
+diff.
 
 `uv run prek run --all-files` runs the configured hooks against all files. The hooks
 include Ruff lint and format, `codespell`, `Taplo`, `basedpyright`, standard file
