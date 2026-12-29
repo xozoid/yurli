@@ -24,7 +24,7 @@ requires-python = ">=3.12"
 
 [dependency-groups]
 benchmark = ["sqids==0.5.2"]
-coverage = ["coverage-isolate==0.2.0", { include-group = "test" }]
+coverage = ["coverage-isolate==0.3.0", { include-group = "test" }]
 dev = [
   "build==1.6.1",
   { include-group = "coverage" },
@@ -42,7 +42,7 @@ lint = ["ruff==0.17.8"]
 prek = ["prek==0.6.2"]
 spell = ["codespell==2.4.3"]
 test = ["pytest==9.2.0"]
-types = ["basedpyright==1.40.2", { include-group = "test" }]
+types = ["basedpyright==1.40.3", { include-group = "test" }]
 
 [tool.basedpyright]
 exclude = ["examples/fastapi.py", "examples/flask.py"]
